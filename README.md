@@ -22,8 +22,6 @@ Feature groups include:
 - **Visitor and session context:** `Month`, `VisitorType`, `Weekend`
 - **Technical and traffic information:** `OperatingSystems`, `Browser`, `Region`, `TrafficType`
 
-The notebook checks missing values before training. In the inspected notebook output, all columns have zero missing values.
-
 ## Machine Learning Workflow
 
 1. Load the dataset using Pandas.
@@ -40,25 +38,23 @@ The notebook checks missing values before training. In the inspected notebook ou
 ## Model Details
 
 The initial Decision Tree Classifier uses:
-
 - `max_depth=6`
 - `min_samples_leaf=30`
 - `class_weight="balanced"`
 - `random_state=42`
 
 The hyperparameter search tests:
-
 - `max_depth`: `[4, 6, 8]`
 - `min_samples_leaf`: `[20, 30, 50]`
 
 ## Results
 
-The following results are reported in the current notebook:
+The notebook reports these results for the initial model:
 
 | Metric | Result |
 |---|---:|
-| Test accuracy (initial model) | 94% |
-| Test F1 score (initial model) | 0.7143 |
+| Test accuracy | 94% |
+| Test F1 score | 0.7143 |
 | Best cross-validation F1 from GridSearchCV | 0.7785 |
 
 **Best GridSearchCV parameters:**
@@ -69,9 +65,9 @@ The initial model's test classification report shows:
 - No-purchase class (0): precision 1.00, recall 0.94, F1-score 0.97
 - Purchase class (1): precision 0.56, recall 1.00, F1-score 0.71
 
-The test set contains 185 no-purchase sessions and 15 purchase sessions. Because the classes are imbalanced, accuracy alone does not tell the full story; the F1 score, precision, and recall are also important.
+The test set contains 185 no-purchase sessions and 15 purchase sessions. Since the classes are imbalanced, accuracy alone does not tell the full story; F1 score, precision, and recall are also important.
 
-**Note:** The test metrics above are from the initially configured model. The notebook performs GridSearchCV and reports its best cross-validation F1 score, but does not show a separate test evaluation of `grid.best_estimator_`. The cross-validation score should therefore not be presented as the final test score.
+**Important:** The test metrics above are from the initially configured model. GridSearchCV reports a best cross-validation F1 score, but the notebook does not show a separate test evaluation of `grid.best_estimator_`. Therefore, 0.7785 is a cross-validation score, not the tuned model's test score.
 
 ## Technologies Used
 
@@ -82,7 +78,9 @@ The test set contains 185 no-purchase sessions and 15 purchase sessions. Because
 - Matplotlib
 - Jupyter Notebook
 
-## Project Files
+## Repository Structure
+
+The recommended GitHub repository name is **`shopsense-ai`**.
 
 ```text
 shopsense-ai/
@@ -91,11 +89,11 @@ shopsense-ai/
 └── README.md
 ```
 
-Keep the dataset filename as `online_shoppers.csv`, because that is the filename loaded by the notebook.
+Keep `shop_smart.ipynb` and `online_shoppers.csv` in the same folder if the notebook loads the CSV using a relative filename.
 
 ## How to Run
 
-1. Clone or download this repository.
+1. Clone or download the repository.
 2. Install the required libraries:
 
    ```bash
@@ -113,7 +111,7 @@ Keep the dataset filename as `online_shoppers.csv`, because that is the filename
 
 ## Project Objective
 
-The objective of ShopSense AI is to explore how machine learning can use online visitor-session data to identify shopping sessions that are likely to convert into purchases. This project is an educational machine learning classification project and its predictions should not be treated as guaranteed customer behavior.
+The objective of ShopSense AI is to explore how machine learning can use online visitor-session data to identify shopping sessions that are likely to convert into purchases. This is an educational machine learning project; predictions are not guarantees of customer behavior.
 
 ---
 
